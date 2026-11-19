@@ -1,25 +1,25 @@
-# XEL9-Z 사용 안내
+# XEL9-Z User Guide
 
 **Secure. Compress. Protect.**
 
-XEL9-Z는 zip·7z·rar·알집 같은 압축 파일을 대부분 여는 압축 프로그램입니다. 중요한 파일은 XEL9 자체 암호화 포맷인 **보안 볼트(`.x9z`)** 에 담으세요. 비밀번호를 모르면 안의 내용은 물론 파일 이름조차 볼 수 없습니다.
+XEL9-Z is a file compression app for Windows, macOS and Linux. It opens almost any archive you receive (zip, 7z, rar, alz/egg, tar and more), and keeps your sensitive files in **XEL9 Vault (`.x9z`)**, its own encrypted format. Without the password, nobody can see what is inside, not even the file names.
 
-![XEL9-Z 압축 풀기 화면](images/z-extract.png)
+![XEL9-Z start screen](images/home.png)
 
-## 문서
+## Pages
 
-| 페이지 | 내용 |
+| Page | What it covers |
 |---|---|
-| [설치와 업데이트](설치와-업데이트) | 운영체제별 설치 파일, 업데이트, 안전하게 받기 |
-| [데스크톱 앱 사용법](데스크톱-앱-사용법) | 창에서 압축하기·풀기, 보관함 관리, 설정, 우클릭 메뉴 |
-| [명령줄(CLI) 사용법](명령줄-CLI-사용법) | 터미널의 `x9z` 명령 |
+| [Installation and Updates](Installation-and-Updates) | Which file to download, updating, verifying downloads |
+| [Desktop App Guide](Desktop-App-Guide) | Compressing, extracting, managing vaults, settings, right-click menu |
+| [Command-Line Guide](Command-Line-Guide) | The `x9z` command in a terminal |
 
-## 한눈에 보기
+## At a glance
 
-- **파일 이름까지 암호화:** 보관함은 내용뿐 아니라 파일 이름·크기·폴더 구조도 숨깁니다.
-- **위험한 압축 파일 차단:** 폴더 밖으로 나가는 경로, 압축 폭탄, 위험한 링크가 든 파일은 풀기 전에 멈춥니다.
-- **바뀐 파일만 다시 백업:** 같은 폴더를 다시 보관하면 바뀐 부분만 저장합니다.
-- **모든 처리는 이 PC 안에서만:** 업데이트 확인을 켜지 않으면 인터넷에 연결하지 않습니다.
-- **광고도, 결제 권유도 없음:** 앱(GUI)과 명령줄 도구(CLI)를 함께 제공합니다.
+- **File names are encrypted too:** a vault hides file names, sizes and folder structure, not just the contents.
+- **Dangerous archives are stopped:** paths that escape the target folder, zip bombs and unsafe links are caught before anything is written.
+- **Back up only what changed:** vault the same folder again and only the changed parts are stored.
+- **Everything stays on your computer:** the app never connects to the internet unless you turn on update checks.
+- **No ads, no upsell:** there are no ads and no prompts to pay. Both a desktop app (GUI) and a command-line tool (CLI) are included.
 
-새 버전에서 바뀐 점은 [업데이트 내역](https://github.com/xel9-update/xel9-z/releases)에 있습니다.
+What changed in each release: [Release notes](https://github.com/xel9-update/xel9-z/releases)
