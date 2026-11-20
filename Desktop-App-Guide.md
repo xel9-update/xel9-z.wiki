@@ -37,6 +37,8 @@ The left side lists what will be compressed; the right side holds the options.
 - **Garbled names:** if some names were read with the wrong character encoding (for example `ì¬ì©…`), you see "N items with garbled names". **Fix names** shows the new names first and, after you confirm, renames them back (for example to Korean text). Folders are searched too.
 - Click **Compress** at the bottom to go to the [progress](#progress-and-queue) screen.
 
+- If a file with the same name already exists, you are asked before it is replaced.
+
 > If you forget a vault password and have no recovery code, nobody can open the vault.
 
 ## Extract
@@ -44,6 +46,8 @@ The left side lists what will be compressed; the right side holds the options.
 ![Extract screen](images/extract.png)
 
 Opening an archive shows its contents on the left and its properties and destination on the right. The format is recognized by content, not by extension, so files that are zip inside (`.apk`, `.jar`, `.docx`) open as well.
+
+**Formats that open:** zip, 7z, rar, the tar family, egg, alz, lzh, arj, cab, iso, dmg, wim and more, plus WinZip `.zipx`, StuffIt `.sit`, ACE, ARC, ZOO, Amiga LZX, uuencode, yEnc, BinHex and MacBinary, Outlook `winmail.dat`, split WIM (`.swm`), Makeself `.run`, Inno Setup installers, password-protected `.dmg`, `.sparseimage` and `.sparsebundle`, MAME `.chd`, PowerISO `.daa`, `.cso`/`.zso`/`.dax`, XFS, Btrfs and LVM2 inside Linux disk images, and Android `super.img`. These are read-only. Electron `.asar` and game archives (Godot `.pck`, Ren'Py `.rpa`, Bethesda `.bsa`/`.ba2`, Blizzard `.mpq`) have no file association; open them with **Open an archive…**.
 
 - **Toolbar:** **Extract** at the front extracts right away, followed by **Add**, **Delete**, **Vault tools** and **Verify**.
 - **Locked vaults:** an X9Z vault encrypts even file names, so you type the password in the **Password** field where the list would be and click **Open** to see the list. Tick "Save the password in this Mac's Keychain" (Windows: "Save the password in Windows Credential Manager") and it opens without asking next time. To remove it, use **Vault tools → Forget saved password**. A ZIP whose contents are encrypted shows its list right away and asks for the password when extracting.
@@ -106,10 +110,10 @@ Click the gear at the top right. Settings are split into tabs (arrow keys move b
 | **Performance** | Background mode. **Advanced settings** (collapsed): CPU usage (**Auto (leaves one core free)** (default) / All cores / percentage / thread count), memory limit (auto: 256 MB under 8 GB of RAM, otherwise 512 MB; or 256 MB–4 GB), flush extracted files to disk before finishing (on by default), **Restore recommended values** |
 | **Security** | Recovery record for new vaults (none by default), leaked password list (under **Advanced**; a Have I Been Pwned SHA-1 file, searched only on this computer) |
 | **Right-click menu** | See [Right-click menu](#right-click-menu) below |
-| **File types** | Choose which formats (ZIP, 7Z, RAR, EGG, ISO, DMG, WIM … 28 in all) open with XEL9-Z. On macOS `.img` counts as DMG and is linked along with it; unlinking ISO and DMG hands them back to the disk image mounter. Linked formats open in XEL9-Z on double-click and show format icons. On Windows, formats where you picked another app yourself are marked; change them with **Open Windows default apps** |
+| **File types** | Choose which formats (ZIP, 7Z, RAR, EGG, ISO, DMG, WIM … more than 40) open with XEL9-Z. The list has two groups, **Archive** and **Disk images and installer files**, and each box shows the real state on this computer. The first time the app starts, it takes only the formats that no program opens yet; formats that already open with another program are left alone and stay unchecked. Check a format and click **Apply** to make XEL9-Z open it. **Archives only** selects just the archive formats. On macOS `.img` counts as DMG and is linked along with it; unlinking ISO and DMG hands them back to the disk image mounter. Uninstalling on Windows gives the formats back to the program that opened them before. |
 | **Terminal** | On macOS and AppImage, **Use x9z in the terminal** links the command-line tool |
 | **Help** | Short answers about extracting, compressing, extracting only some files, forgotten passwords, damage protection data, the right-click menu and file types |
-| **Display** | Language (12 languages; starts with the system language, more can be added with a language file), appearance (Dark (default) / Light / Automatic (system setting); applies right away, including the task windows and title bar), motion (on / off; off stops screen transitions, the progress ring and window resize animations, as does the system's "Reduce motion") |
+| **Display** | Language (24 languages; starts with the system language, more can be added with a language file), appearance (Dark (default) / Light / Automatic (system setting); applies right away, including the task windows and title bar), motion (on / off; off stops screen transitions, the progress ring and window resize animations, as does the system's "Reduce motion") |
 | **Updates** | Off by default. **Check for updates at startup**, **Check now** |
 | **About** | Version, copyright, **Visit the website** (https://www.xel9.com), **Third-party licenses** (open-source packages and their licenses), where to get the genuine app (www.xel9.com) and signature notes |
 
