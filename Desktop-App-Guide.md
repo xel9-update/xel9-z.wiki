@@ -26,6 +26,7 @@ The left side lists what will be compressed; the right side holds the options.
   - **ZIP** (For sending and sharing · recommended): opens anywhere. With a password it is encrypted with AES-256, but **file names stay visible**.
   - **X9Z** (For keeping secrets): an XEL9 Vault. File names and sizes are encrypted too, and it supports signatures, deduplication and backing up only what changed. A password is required.
   - **7Z** (Smaller (7-Zip)): for exchanging files with 7-Zip and similar programs. With a password, file names are encrypted as well.
+  - **Other** (TAR, ISO and more): pick TAR.GZ, TAR.XZ, TAR.ZST, TAR.LZ4, TAR or ISO from the list, or GZ, XZ or ZST to compress a single file. These formats can't take a password, so the password fields are hidden. With ISO you can turn on **Make a bootable disc**: add exactly one folder; its contents become the top level of the disc, and the boot files already inside it (`boot/etfsboot.com`, `isolinux/isolinux.bin`, `efi/boot/efiboot.img` and so on) are used. If none are found, no image is made and you are told.
 - **Password:** type it twice. The eye button shows what you typed, and you are told when Caps Lock is on. Below the fields you see "Passwords match", the strength and the estimated time to crack. For a weak or leaked password you are asked whether to **Use anyway**. When you put a password on ZIP or 7Z, you are reminded that the recipient may not be able to open it with the built-in tools of Windows or macOS (they need a program such as 7-Zip).
 - **Also create a recovery code for a forgotten password (recommended)** (X9Z only, on by default; the right-click "Compress to encrypted vault" makes one too): a 48-digit code is shown once (save it to a file or copy it). If you forget the password, type this code into the password field to open the vault (spaces and dashes don't matter).
 - **Add damage protection data** (X9Z only, +1–10%, under **Advanced settings**): lets a vault be repaired if part of it is damaged on disk. It does not help with a forgotten password. Vaults with this data can't be opened by very old XEL9-Z versions.
@@ -115,7 +116,7 @@ Click the gear at the top right. Settings are split into tabs (arrow keys move b
 | **Help** | Short answers about extracting, compressing, extracting only some files, forgotten passwords, damage protection data, the right-click menu and file types |
 | **Display** | Language (24 languages; starts with the system language, more can be added with a language file), appearance (Dark (default) / Light / Automatic (system setting); applies right away, including the task windows and title bar), motion (on / off; off stops screen transitions, the progress ring and window resize animations, as does the system's "Reduce motion") |
 | **Updates** | Off by default. **Check for updates at startup**, **Check now** |
-| **About** | Version, copyright, **Visit the website** (https://www.xel9.com), **Third-party licenses** (open-source packages and their licenses), where to get the genuine app (www.xel9.com) and signature notes |
+| **About** | Version, copyright, **Visit the website** (https://www.xel9.com), **Third-party licenses** (open-source packages and their licenses) |
 
 ![Settings → File types: choose which formats open with XEL9-Z](images/settings-file-types.png)
 
@@ -133,7 +134,7 @@ Right-click files in Explorer or Finder to extract or compress them directly. Ma
 | macOS | Right-click in Finder → **XEL9-Z** submenu (Finder extension; the entries you chose in Settings). **Services** also has **Compress with XEL9-Z** and **Extract with XEL9-Z**. If the extension is off, turn on XEL9-Z in System Settings → General → Login Items & Extensions → Finder |
 | Linux | Dolphin (KDE) and Nemo. GNOME Files (Nautilus) is not supported |
 
-Extracting, compressing and verifying from the right-click menu run in a small task window. It asks for a password when needed, shows a result per file (✓ / ! / ✕), and closes 8 seconds after finishing without problems (**Keep open** stops that).
+Extracting, compressing and verifying from the right-click menu run in a small task window. It asks for a password when needed, and closes right away when everything finished without problems. It stays open only to show errors or warnings, with a result per file (✓ / ! / ✕). **Verify** always shows its result and then closes after 8 seconds (**Keep open** stops that). If you double-click a file that is not an archive (for example a `.bin` that holds something else), you get a short "Unsupported format" message instead of the app window.
 
 ## If you receive a self-extracting .exe
 

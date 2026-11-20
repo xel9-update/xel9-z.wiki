@@ -153,6 +153,7 @@ x9z compress ./iso -o iso.7z --split 700m        # iso.7z.001 … (also opens in
 x9z compress ./src -o src.zip --zip-method zstd  # smaller and faster (needs 7-Zip 24+, bsdtar or Python 3.14+)
 x9z compress ./big -o big.zip --split 700m --split-style zip   # big.z01 … big.zip (WinZip / Info-ZIP style)
 x9z compress ./disc -o disc.iso --label MYDISC   # ISO 9660 + Joliet + Rock Ridge + UDF
+x9z compress ./win -o win.iso --boot auto        # bootable ISO: uses the boot files found in the folder (or --boot PATH, --boot-efi PATH)
 x9z compress ./logs -o logs.tar.lz4              # tar.lz4
 x9z compress a.txt --format gz                   # one file without tar: a.txt.gz (gz, bz2, xz, zst, lz4)
 ```
