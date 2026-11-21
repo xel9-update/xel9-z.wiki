@@ -48,7 +48,7 @@ The left side lists what will be compressed; the right side holds the options.
 
 Opening an archive shows its contents on the left and its properties and destination on the right. The format is recognized by content, not by extension, so files that are zip inside (`.apk`, `.jar`, `.docx`) open as well.
 
-**Formats that open:** zip, 7z, rar, the tar family, egg, alz, lzh, arj, cab, iso, dmg, wim and more, plus WinZip `.zipx`, StuffIt `.sit`, ACE, ARC, ZOO, Amiga LZX, uuencode, yEnc, BinHex and MacBinary, Outlook `winmail.dat`, split WIM (`.swm`), Makeself `.run`, Inno Setup installers, password-protected `.dmg`, `.sparseimage` and `.sparsebundle`, MAME `.chd`, PowerISO `.daa`, `.cso`/`.zso`/`.dax`, XFS, Btrfs and LVM2 inside Linux disk images, and Android `super.img`. These are read-only. Electron `.asar` and game archives (Godot `.pck`, Ren'Py `.rpa`, Bethesda `.bsa`/`.ba2`, Blizzard `.mpq`) have no file association; open them with **Open an archive…**.
+**Formats that open:** zip, 7z, rar, the tar family, egg, alz, lzh, arj, cab, iso, dmg, wim and more, plus WinZip `.zipx` (including `.wav` files stored with WavPack, experimental), StuffIt `.sit`, ACE, ARC, ZOO, Amiga LZX, uuencode, yEnc, BinHex and MacBinary, Outlook `winmail.dat`, split WIM (`.swm`), Makeself `.run`, Inno Setup installers, password-protected `.dmg`, `.sparseimage` and `.sparsebundle`, MAME `.chd`, PowerISO `.daa`, `.cso`/`.zso`/`.dax`, XFS, Btrfs and LVM2 inside Linux disk images, and Android `super.img`. These are read-only. Electron `.asar` and game archives (Godot `.pck`, Ren'Py `.rpa`, Bethesda `.bsa`/`.ba2`, Blizzard `.mpq`) have no file association; open them with **Open an archive…**.
 
 - **Toolbar:** **Extract** at the front extracts right away, followed by **Add**, **Delete**, **Vault tools** and **Verify**.
 - **Locked vaults:** an X9Z vault encrypts even file names, so you type the password in the **Password** field where the list would be and click **Open** to see the list. Tick "Save the password in this Mac's Keychain" (Windows: "Save the password in Windows Credential Manager") and it opens without asking next time. To remove it, use **Vault tools → Forget saved password**. A ZIP whose contents are encrypted shows its list right away and asks for the password when extracting.
@@ -135,6 +135,8 @@ Right-click files in Explorer or Finder to extract or compress them directly. Ma
 | Linux | Dolphin (KDE) and Nemo. GNOME Files (Nautilus) is not supported |
 
 Extracting, compressing and verifying from the right-click menu run in a small task window. It asks for a password when needed, and closes right away when everything finished without problems. It stays open only to show errors or warnings, with a result per file (✓ / ! / ✕). **Verify** always shows its result and then closes after 8 seconds (**Keep open** stops that). If you double-click a file that is not an archive (for example a `.bin` that holds something else), you get a short "Unsupported format" message instead of the app window.
+
+Messages and confirmations from the main window (verification results, overwrite prompts and so on) appear in the same style of small window.
 
 ## If you receive a self-extracting .exe
 
