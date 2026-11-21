@@ -127,14 +127,17 @@ Right-click files in Explorer or Finder to extract or compress them directly. Ma
 - For each entry, set on/off, its name, its action and what it shows for (archives / files / folders).
 - Actions: Extract here, Extract to folder, Compress to ZIP now, Open compression settings, Compress to encrypted vault, Verify archive, Open with XEL9-Z.
 - Buttons: **Add item**, **Restore defaults**, **Remove menu**, **Apply menu**.
+- Extract, Verify and Open also show up for formats that are not in the file type list: lzh, lha, arj, deb, rpm, split parts (`.001`) and virtual machine disks (vhd, vhdx, vmdk, vdi, qcow2). These formats are not associated with XEL9-Z. The KDE (Dolphin) menu is unchanged.
 
 | System | Where the menu appears |
 |---|---|
 | Windows | Under "Show more options" (Shift+F10). No administrator rights needed. With a **per-machine (administrator) install**, an **XEL9-Z** submenu also appears in the first Windows 11 menu |
-| macOS | Right-click in Finder → **XEL9-Z** submenu (Finder extension; the entries you chose in Settings). **Services** also has **Compress with XEL9-Z** and **Extract with XEL9-Z**. If the extension is off, turn on XEL9-Z in System Settings → General → Login Items & Extensions → Finder |
+| macOS | Right-click in Finder → **XEL9-Z** submenu (Finder extension; the entries you chose in Settings). **Services** also has **Compress with XEL9-Z** and **Extract with XEL9-Z**. If the extension is off, turn on XEL9-Z in System Settings → General → Login Items & Extensions → Finder. The submenu now stays after the app updates itself |
 | Linux | Dolphin (KDE) and Nemo. GNOME Files (Nautilus) is not supported |
 
 Extracting, compressing and verifying from the right-click menu run in a small task window. It asks for a password when needed, and closes right away when everything finished without problems. It stays open only to show errors or warnings, with a result per file (✓ / ! / ✕). **Verify** always shows its result and then closes after 8 seconds (**Keep open** stops that). If you double-click a file that is not an archive (for example a `.bin` that holds something else), you get a short "Unsupported format" message instead of the app window.
+
+**Folders you can't write to:** if you compress or extract in a protected folder (for example directly under `C:\`, Program Files, or a read-only disk), Windows asks for administrator permission (UAC) and, if you allow it, carries on in an administrator window. On macOS and Linux, and on read-only disks, a window asks you to choose another folder and the result goes there. Cancelling just ends quietly, without an error. If it still can't save, the message names the folder it couldn't save to.
 
 Messages and confirmations from the main window (verification results, overwrite prompts and so on) appear in the same style of small window.
 
