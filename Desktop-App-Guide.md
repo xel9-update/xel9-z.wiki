@@ -57,7 +57,7 @@ Opening an archive shows its contents on the left and its properties and destina
 
 - **Folder tree:** › expands and collapses. If there is just one top-level folder it is opened for you. **Search** looks through all subfolders by name. The sort box chooses **Name / Size / Recently modified** (folders always come first). File rows show size and modification date (the date is hidden in narrow windows). Clicking anywhere on a folder row expands or collapses it.
 - **Selecting:** tick boxes and click **Extract N selected**. Shift+click selects a range, Ctrl+click (⌘+click on a Mac) adds one item. With nothing ticked the button reads **Extract all** and extracts everything. The box at the bottom selects all visible items. If a search finds more than 2,000 items, only the first 2,000 are shown (type more of the name to narrow it down).
-- **Double-click to open and edit:** double-click a file to open it in the app associated with its type. If you save changes there, you are asked whether to update the archive ("Later" asks again on the next save). Executables (.exe, .bat, .app, .sh and so on) are extracted instead of opened. Formats that can't be changed, such as rar or iso, open read-only. While you edit a file from a vault, an unencrypted copy sits in a temporary folder; it is deleted when you close the vault.
+- **Double-click to open and edit:** double-click a file to open it in the app associated with its type. If you save changes there, you are asked whether to update the archive ("Later" asks again on the next save). Files are sorted into three groups: text, images, music, video, documents (pdf, docx, xlsx and so on) and archives open right away; older Office files (doc, xls, ppt), svg, html and unknown types ask you to click **Open anyway** first (the default is Cancel); programs, installers, scripts, shortcuts, disk images and macro-enabled documents (docm, xlsm, pptm) are never opened, only extracted. Disguising a name with trailing dots or spaces or direction-control characters does not get around this. Formats that can't be changed, such as rar or iso, open read-only. While you edit a file from a vault, an unencrypted copy sits in a temporary folder; it is deleted when you close the vault.
 - **Keyboard:** Tab once to enter the list. ↑↓ move, →/← expand and collapse folders, Space ticks, Enter previews, Shift+Enter opens in the default app.
 - **Leaving with unsaved edits:** if you go home, open another file or close the window while edited files have not been put back into the archive, you are asked first.
 - **Preview:** click a file to see it at the top right without extracting.
@@ -72,6 +72,8 @@ Opening an archive shows its contents on the left and its properties and destina
   - Your choice is remembered.
 - **File name characters:** if names in a ZIP look garbled, pick the language of the computer that made it (Korean, Japanese, Simplified or Traditional Chinese, Western European, Cyrillic). Only shown for ZIPs with non-English names.
 - **Move the archive to the Trash after extracting everything** (off by default, and off again each time you open an archive): moved only when everything extracted without problems. It is not moved if files were skipped because of name clashes or if it is a split archive, and the option is not shown for vaults (.x9z).
+- **File permissions (macOS and Linux):** extracted files follow your system's default permissions (umask), like `unzip` and `tar`: typically 0644, and 0755 for programs. While extracting, files wait in a private temporary folder.
+- **Disguised names:** if an entry's name contains text-direction control characters (such as RLO) or other control characters, they are replaced with `_` when extracting, and hidden in the app's list.
 - **If a file with the same name exists** (with Always or Never): **Ask** (default: before extracting, shows the clashing files and lets you choose **Replace**, **Skip** or **Keep both**), **Replace**, **Skip**, **Keep both** (`a (2).txt`).
 - Click **Extract all** (or **Extract N selected**) to extract. If you chose Replace, a warning appears above the button. If anything dangerous is inside (paths escaping the folder, zip bombs, unsafe links), nothing is extracted and your computer is protected.
 
@@ -100,7 +102,7 @@ If a damaged vault has a recovery record, opening or verifying it offers **Repai
   - Remove a waiting job with its X in the list below the progress.
   - Use ← at the top left to go to other screens; the job keeps running. A badge at the bottom right shows progress and the number queued; click it to return.
   - Vault Add, Delete, Sync, Compact, Verify and Repair are not queued. Wait for the running job to finish first.
-- **Done screen:** size, item count and time taken, with **Show the file** (compress) or **Open folder** (extract), **Back to start** and **Close window**. It does not move on by itself. When several archives were extracted at once and some failed, the reason is shown for each one. If a job finishes while you are on another screen, you get a notification and a **Done · see the result** badge that opens the done screen.
+- **Done screen:** size, item count and time taken, with **Show the file** (compress) or **Open folder** (extract; it opens ordinary folders in your file manager, while an app bundle such as `Evil.app` or a single extracted file is only shown in its parent folder, never launched), **Back to start** and **Close window**. It does not move on by itself. When several archives were extracted at once and some failed, the reason is shown for each one. If a job finishes while you are on another screen, you get a notification and a **Done · see the result** badge that opens the done screen.
 
 ## Settings
 
@@ -127,6 +129,7 @@ Right-click files in Explorer or Finder to extract or compress them directly. Ma
 - For each entry, set on/off, its name, its action and what it shows for (archives / files / folders).
 - Actions: Extract here, Extract to folder, Compress to ZIP now, Open compression settings, Compress to encrypted vault, Verify archive, Open with XEL9-Z.
 - Buttons: **Add item**, **Restore defaults**, **Remove menu**, **Apply menu**.
+- The menu also appears on macOS installer packages (`.pkg`); file associations are unchanged.
 - Extract, Verify and Open also show up for formats that are not in the file type list: lzh, lha, arj, deb, rpm, split parts (`.001`) and virtual machine disks (vhd, vhdx, vmdk, vdi, qcow2). These formats are not associated with XEL9-Z. The KDE (Dolphin) menu is unchanged.
 
 | System | Where the menu appears |
@@ -145,6 +148,7 @@ Messages and confirmations from the main window (verification results, overwrite
 
 An `.exe` made by XEL9-Z opens an extraction window when double-clicked on Windows: choose where to extract, click **Extract**, enter the password, and wait for it to finish.
 
+- It always extracts into a new folder named after the program, even if it holds only one file.
 - Windows may warn about an "unknown publisher" the first time (each file carries its creator's vault, so it has no signature of its own).
 - Only run files from people you trust. Sending the `.x9z` vault itself is safer.
 - The XEL9-Z app can open this `.exe` just like a vault.

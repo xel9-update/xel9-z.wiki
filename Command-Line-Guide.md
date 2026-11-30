@@ -86,6 +86,8 @@ x9z pack ./photos -o photos.x9z --sfx          # → photos.exe
 x9z sfx docs.x9z                               # existing vault → docs.exe
 ```
 
+A self-extracting program always extracts into a new folder named after the program, even if the vault holds only one file.
+
 Unattended use on the receiving side: `photos.exe -o D:\out -p -y` (`-p` reads the password from standard input; `--list` and `--verify` work too). `x9z` and the app open and extract this `.exe` like a vault.
 
 ## Changing a vault
@@ -158,6 +160,8 @@ x9z compress ./logs -o logs.tar.lz4              # tar.lz4
 x9z compress a.txt --format gz                   # one file without tar: a.txt.gz (gz, bz2, xz, zst, lz4)
 ```
 
+`-l` / `--level` takes 0-9 (default 6); higher is smaller and slower. 0 stores without compressing in zip, gz and tar.gz, and is the fastest setting in formats with no store mode (7z, xz, zstd, bz2). tar, iso and lz4 ignore it. For zip and gz, `-l8` is about twice as fast as `-l9` (the smallest) and about 1.3% larger.
+
 ### Extracting safely
 
 Ordinary archives are extracted with the same safety rules as vaults.
@@ -172,6 +176,12 @@ x9z unpack archive.zip -d . --smart              # one top-level item: as is; se
 x9z verify download.zip                          # read to the end (fails if any file can't be extracted)
 x9z hash big.iso                                 # BLAKE3 (-a sha256 for SHA-256)
 ```
+
+- Progress is not drawn when standard error is not a terminal (a pipe or log file). The summary line and `--json` output are unchanged.
+- On macOS and Linux, extracted files follow your umask like `unzip` and `tar` (typically 0644, and 0755 for programs). setuid, setgid and sticky bits are never set.
+- Entry names containing text-direction control characters (such as RLO) or C1 control characters are extracted with those characters replaced by `_`.
+- A zip with several entries of the same name lists all of them; extracting follows the same rules as for an existing file.
+- Links in RAR archives follow the same rules as in tar and zip: a link pointing outside the target folder is never created, and symbolic links in RAR 4 and older are skipped.
 
 ## Performance settings
 
