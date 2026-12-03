@@ -20,17 +20,17 @@ You can also download the command-line tool on its own; see [Installation and Up
 | Command | What it does |
 |---|---|
 | `pack` | Compress and encrypt files and folders into a vault (`.x9z`) |
-| `sfx` | Turn an existing vault into a self-extracting Windows `.exe` |
+| `sfx` | Turn an existing vault, zip or 7z into a self-extracting Windows `.exe` |
 | `unpack` | Extract a vault, or safely extract an ordinary archive (zip/7z/rar/alz/iso/cab/deb/rpm/tar…) |
 | `list` | Show what is inside a vault or archive |
 | `add` | Add files to a vault (nothing is recompressed, key slots are kept) |
 | `sync` | Make a vault match a folder on disk (changes only) |
 | `remove` | Delete items from a vault |
 | `compact` | Reclaim space used by deleted or replaced data |
-| `compress` | Create an ordinary archive for other programs (zip, 7z, tar, tar.gz/bz2/xz/zst) |
+| `compress` | Create an ordinary archive for other programs (zip, 7z, tar family, iso, egg, lzh, zpaq, wim, br, lz, and aar/dmg on macOS) |
 | `encrypt` / `decrypt` | Encrypt / decrypt a single file |
-| `verify` | Read to the end and verify (byte-level authentication for vaults; CRC, AES tags and digests for ordinary archives) |
-| `hash` | BLAKE3 (default) or SHA-256 hash |
+| `verify` | Read to the end and verify (byte-level authentication for vaults; CRC, AES tags and digests for ordinary archives). Several files give a table of results |
+| `hash` | BLAKE3 (default), SHA-256, SHA-1, SHA-512, SHA3-256, MD5, XXH64, CRC32 or CRC64; `--check` checks a checksum list |
 | `info` | Show the vault header (no password needed) |
 | `repair` | Repair a damaged vault from its recovery record (no password needed) |
 | `recovery` | Add, remove or rebuild a vault's recovery record (no password needed) |
@@ -47,6 +47,7 @@ Options available on every command:
 - `--cpu <all|N%|N>`: CPU for this job (all cores, N% of cores, or a thread count)
 - `--background`: run at low priority
 - `--allow-weak-password`: accept a password the strength check rejects (not recommended)
+- `--decoder-memory <SIZE>`: how much memory a 7z or rar decoder may use for its dictionary, e.g. `4G` (default 2G, like 7-Zip's `-smemx`). Archives that need more are refused with a hint to use this option
 
 ## Creating and extracting vaults
 
@@ -79,12 +80,16 @@ x9z config set recovery 5%                     # default for new vaults
 
 ## Self-extracting executables
 
-Creates an `.exe` that can be extracted with a double-click on a Windows PC without XEL9-Z (Windows x64, password vaults only).
+Creates an `.exe` that can be extracted with a double-click on a Windows PC without XEL9-Z (Windows x64). Works with password vaults, zip and 7z.
 
 ```bash
 x9z pack ./photos -o photos.x9z --sfx          # → photos.exe
 x9z sfx docs.x9z                               # existing vault → docs.exe
+x9z compress ./site -o site.zip --sfx          # self-extracting zip (7z works too)
+x9z sfx site.7z                                # existing zip or 7z → site.exe
 ```
+
+Self-extracting zip and 7z files use the same safety rules as vaults (always a new folder, unsafe paths and zip bombs blocked, nothing kept unless everything succeeds) and ask for the password if there is one. A self-extracting zip still opens as a zip in programs such as 7-Zip and unzip. `--sfx` can't be combined with `--split`.
 
 A self-extracting program always extracts into a new folder named after the program, even if the vault holds only one file.
 
@@ -157,8 +162,20 @@ x9z compress ./big -o big.zip --split 700m --split-style zip   # big.z01 … big
 x9z compress ./disc -o disc.iso --label MYDISC   # ISO 9660 + Joliet + Rock Ridge + UDF
 x9z compress ./win -o win.iso --boot auto        # bootable ISO: uses the boot files found in the folder (or --boot PATH, --boot-efi PATH; --udf on|off overrides the automatic choice)
 x9z compress ./logs -o logs.tar.lz4              # tar.lz4
-x9z compress a.txt --format gz                   # one file without tar: a.txt.gz (gz, bz2, xz, zst, lz4)
+x9z compress a.txt --format gz                   # one file without tar: a.txt.gz (gz, bz2, xz, zst, lz4, br, lz)
+x9z compress big.log --format br                # Brotli → big.log.br (lz is lzip; folders and several files: tar.br, tar.lz)
+x9z compress ./docs -o docs.egg                 # ALZip egg (stored or deflate, no password)
+x9z compress ./docs -o docs.lzh                 # LZH (-lh5-); files of 4 GiB or more can't be stored
+x9z compress ./backup -o backup.zpaq            # ZPAQ: no compression, identical chunks stored once
+x9z compress ./win -o win.wim                   # WIM: one uncompressed image, identical files stored once
+x9z compress ./app -o app.aar                   # macOS only: Apple Archive (via aa); .dmg via hdiutil
+x9z compress a b.txt --each                     # one archive per item: a.zip, b.zip (not with -o)
+x9z compress ./site -o site.zip --comment "Read me"   # zip comment (shown by x9z list)
+x9z compress ./proj -o proj.zip --mac-metadata  # macOS: keep extended attributes, resource forks, ACLs (zip, tar)
+x9z compress ./data -o data.7z --ntfs-streams   # Windows: also store NTFS alternate data streams (7z)
 ```
+
+The format follows the output file's extension, or set it with `--format`: `zip`, `7z`, `tar`, `tar.gz`, `tar.bz2`, `tar.xz`, `tar.zst`, `tar.lz4`, `tar.br`, `tar.lz`, `gz`, `bz2`, `xz`, `zst`, `lz4`, `br`, `lz`, `iso`, `egg`, `lzh`, `zpaq`, `wim`, `aar`, `dmg`. egg, lzh, zpaq, wim, aar and dmg can't have a password, and aar and dmg can only be made on macOS.
 
 `-l` / `--level` takes 0-9 (default 6); higher is smaller and slower. 0 stores without compressing in zip, gz and tar.gz, and is the fastest setting in formats with no store mode (7z, xz, zstd, bz2). tar, iso and lz4 ignore it. For zip and gz, `-l8` is about twice as fast as `-l9` (the smallest) and about 1.3% larger.
 
@@ -174,9 +191,17 @@ x9z unpack movie.z02 -d ./out                    # for split archives, name any 
 x9z unpack untrusted.zip -d ./out --skip-unsafe  # skip only unsafe entries such as "../" and report them
 x9z unpack archive.zip -d . --smart              # one top-level item: as is; several: into a new folder
 x9z verify download.zip                          # read to the end (fails if any file can't be extracted)
+x9z verify a.zip b.7z c.rar                      # several files: checked one by one, then a table; non-zero exit if any fails
 x9z hash big.iso                                 # BLAKE3 (-a sha256 for SHA-256)
+x9z hash -a md5 big.iso                          # also sha1, sha512, sha3-256, md5, xxh64, crc32, crc64
+x9z hash --check SHA256SUMS                      # check files against a sha256sum-style list (algorithm from the list's name or -a)
+x9z unpack mac.zip -d ./out --keep-mac-metadata  # also extract __MACOSX/ and ._name files as files
+x9z unpack data.7z -d ./out --ntfs-streams       # Windows: restore NTFS alternate data streams from a 7z
 ```
 
+- The `__MACOSX` folder and `._name` files that macOS adds to zip and tar archives are not extracted as files by default (they still appear in the list, and can be extracted by name). On macOS their content is restored onto the extracted files as extended attributes, resource forks and Finder info. Use `--keep-mac-metadata` to extract them as files.
+- `x9z list` shows a zip's comment (`comment` in `--json` output).
+- Without `--ntfs-streams`, or on other systems, `file:stream` entries are skipped as special entries. Streams in RAR and WIM archives are listed only.
 - Progress is not drawn when standard error is not a terminal (a pipe or log file). The summary line and `--json` output are unchanged.
 - On macOS and Linux, extracted files follow your umask like `unzip` and `tar` (typically 0644, and 0755 for programs). setuid, setgid and sticky bits are never set.
 - Entry names containing text-direction control characters (such as RLO) or C1 control characters are extracted with those characters replaced by `_`.
