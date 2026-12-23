@@ -1,4 +1,4 @@
-**XEL9-Z**
+**XEL9-Zip**
 
 - [Home](Home)
 - [Installation and Updates](Installation-and-Updates)

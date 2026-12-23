@@ -1,10 +1,10 @@
-# XEL9-Z User Guide
+# XEL9-Zip User Guide
 
 **Secure. Compress. Protect.**
 
-XEL9-Z is a file compression app for Windows, macOS and Linux. It opens almost any archive you receive (zip, 7z, rar, alz/egg, tar and more), and keeps your sensitive files in **XEL9 Vault (`.x9z`)**, its own encrypted format. Without the password, nobody can see what is inside, not even the file names.
+XEL9-Zip (called XEL9-Z before; file names still say so) is a file compression app for Windows, macOS and Linux. It opens almost any archive you receive (zip, 7z, rar, alz/egg, tar and more), and keeps your sensitive files in **XEL9 Vault (`.x9z`)**, its own encrypted format. Without the password, nobody can see what is inside, not even the file names.
 
-![XEL9-Z start screen](images/home.png)
+![XEL9-Zip start screen](images/home.png)
 
 ## Pages
 

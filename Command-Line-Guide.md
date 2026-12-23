@@ -1,6 +1,6 @@
 # Command-Line Guide
 
-How to use `x9z`, the XEL9-Z command-line tool. Run `x9z <command> --help` for every option of a command.
+How to use `x9z`, the XEL9-Zip command-line tool. Run `x9z <command> --help` for every option of a command.
 
 ## Using x9z from an installed app
 
@@ -66,7 +66,7 @@ x9z pack ./docs -o docs.x9z --password-stdin < pw.txt   # scripts: read secrets 
 
 ## Recovery record (damage protection)
 
-Reed-Solomon parity added to the end of a vault lets it be repaired when part of it is damaged, for example by bad disk sectors. Vaults with a recovery record can't be opened by very old XEL9-Z versions (removing the record makes them open again).
+Reed-Solomon parity added to the end of a vault lets it be repaired when part of it is damaged, for example by bad disk sectors. Vaults with a recovery record can't be opened by very old XEL9-Zip versions (removing the record makes them open again).
 
 ```bash
 x9z pack ./photos -o p.x9z --recovery 5%       # repairs contiguous damage of up to about 5%
@@ -80,7 +80,7 @@ x9z config set recovery 5%                     # default for new vaults
 
 ## Self-extracting executables
 
-Creates an `.exe` that can be extracted with a double-click on a Windows PC without XEL9-Z (Windows x64). Works with password vaults, zip and 7z.
+Creates an `.exe` that can be extracted with a double-click on a Windows PC without XEL9-Zip (Windows x64). Works with password vaults, zip and 7z.
 
 ```bash
 x9z pack ./photos -o photos.x9z --sfx          # → photos.exe

@@ -33,7 +33,8 @@ Open Settings → **Updates** and click **Check now**, or turn on **Check for up
 
 - Only the current version and the type of operating system are sent. File names and contents are never sent.
 - Downloaded updates are checked against the public key built into the app and are not installed if the signature does not match.
-- Linux `.deb` and `.rpm` installs only get a notice; download and install the new package yourself.
+- **Linux `.deb` and `.rpm`:** the app downloads the new package, checks its signature and installs it; your system asks for your password. If your version only shows a notice, download and install the newest package once by hand. After that, updates work inside the app.
+- **Windows MSI:** an app installed with the `.msi` updates with the new `.msi`. Windows asks for administrator permission once, and the app opens again when it is done.
 
 ### Installing over the old version
 
@@ -45,13 +46,13 @@ If you don't use in-app updates, or an update failed, download the newest instal
    - Linux: `sha256sum -c SHA256SUMS --ignore-missing`
    - Windows (PowerShell): compare `Get-FileHash .\XEL9-Z_x64-setup.exe -Algorithm SHA256` with the matching line in `SHA256SUMS`
 3. Install it.
-   - **Windows:** close the app and run the downloaded `-setup.exe`. It installs over the old version (if you installed with `.msi`, run the new `.msi`).
+   - **Windows:** close the app and run the downloaded `-setup.exe`. It installs over the old version (if you installed with `.msi`, run the new `.msi`). If you switch between the two, the installer asks once whether to remove the installed one first, so you never end up with two copies.
    - **macOS:** quit the app, open the `.dmg`, drag the app into **Applications** and choose **Replace**.
 4. Open the app and check the version under Settings → **About**.
 
 ## Download safely
 
-- Get XEL9-Z **only from this repository or https://www.xel9.com**. Do not run copies from anywhere else.
+- Get XEL9-Zip **only from this repository or https://www.xel9.com**. Do not run copies from anywhere else.
 - The macOS app is signed with an Apple Developer ID and notarized.
 - If Windows SmartScreen warns you the first time, make sure the file came from this repository or the website, then click "More info → Run anyway".
 - To report a security problem, use the contact details on the website.
